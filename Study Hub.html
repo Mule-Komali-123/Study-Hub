@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Study Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8f9fc;
+            --bg-secondary: #ffffff;
+            --bg-hover: #f0f2f8;
+            --text-primary: #1a1d2e;
+            --text-secondary: #6b7280;
+            --text-dim: #9ca3af;
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-success: #10b981;
+            --accent-warning: #f59e0b;
+            --accent-danger: #ef4444;
+            --border: #e5e7eb;
+            --shadow: rgba(99, 102, 241, 0.1);
+            --shadow-lg: rgba(99, 102, 241, 0.15);
+        }
+
+        body {
+            font-family: 'Manrope', sans-serif;
+            background: linear-gradient(135deg, #f8f9fc 0%, #eef2ff 100%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 30px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 320px;
+            gap: 24px;
+            animation: fadeIn 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .main-section {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .card {
+            background: var(--bg-secondary);
+            border-radius: 24px;
+            padding: 32px;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.04);
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 32px var(--shadow-lg);
+            transform: translateY(-2px);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .app-title {
+            font-size: 32px;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .header-stats {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--accent-primary);
+        }
+
+        .stat-label {
+            font-size: 12px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 4px;
+        }
+
+        .pomodoro-section {
+            text-align: center;
+            animation: scaleIn 0.5s ease-out 0.1s backwards;
+        }
+
+        @keyframes scaleIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        .timer-display {
+            font-size: 96px;
+            font-weight: 300;
+            font-family: 'JetBrains Mono', monospace;
+            letter-spacing: 4px;
+            margin: 40px 0;
+            color: var(--accent-primary);
+            text-shadow: 0 4px 24px var(--shadow);
+        }
+
+        .timer-label {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 40px;
+        }
+
+        .progress-ring {
+            position: relative;
+            width: 300px;
+            height: 300px;
+            margin: 0 auto 40px;
+        }
+
+        .progress-ring-circle {
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+
+        .progress-ring-bg {
+            stroke: var(--border);
+            fill: none;
+        }
+
+        .progress-ring-progress {
+            stroke: var(--accent-primary);
+            fill: none;
+            stroke-linecap: round;
+            transition: stroke-dashoffset 1s linear;
+        }
+
+        .timer-controls {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .btn {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 16px 40px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Manrope', sans-serif;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 16px var(--shadow);
+        }
+
+        .btn:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px var(--shadow-lg);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .btn-secondary {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+            box-shadow: none;
+        }
+
+        .btn-secondary:hover {
+            background: var(--border);
+        }
+
+        .mode-selector {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+        }
+
+        .mode-btn {
+            background: transparent;
+            border: 2px solid var(--border);
+            color: var(--text-secondary);
+            border-radius: 12px;
+            padding: 8px 20px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .mode-btn.active {
+            background: var(--accent-primary);
+            color: white;
+            border-color: var(--accent-primary);
+        }
+
+        .mode-btn:hover {
+            border-color: var(--accent-primary);
+            color: var(--accent-primary);
+        }
+
+        .mode-btn.active:hover {
+            color: white;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .section-icon {
+            font-size: 24px;
+        }
+
+        .tasks-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .task-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 16px;
+            background: var(--bg-primary);
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            transition: all 0.2s ease;
+            animation: slideInLeft 0.3s ease-out backwards;
+        }
+
+        @keyframes slideInLeft {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .task-item:hover {
+            background: white;
+            border-color: var(--accent-primary);
+            transform: translateX(4px);
+        }
+
+        .task-item.completed {
+            opacity: 0.5;
+        }
+
+        .task-item.completed .task-text {
+            text-decoration: line-through;
+        }
+
+        .checkbox {
+            width: 24px;
+            height: 24px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s ease;
+        }
+
+        .checkbox:hover {
+            border-color: var(--accent-primary);
+        }
+
+        .checkbox.checked {
+            background: var(--accent-success);
+            border-color: var(--accent-success);
+        }
+
+        .checkbox.checked::after {
+            content: '✓';
+            color: white;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .task-text {
+            flex: 1;
+            font-size: 15px;
+            color: var(--text-primary);
+        }
+
+        .task-delete {
+            width: 32px;
+            height: 32px;
+            border: none;
+            background: transparent;
+            color: var(--text-dim);
+            cursor: pointer;
+            border-radius: 8px;
+            font-size: 18px;
+            transition: all 0.2s ease;
+            flex-shrink: 0;
+        }
+
+        .task-delete:hover {
+            background: var(--accent-danger);
+            color: white;
+        }
+
+        .add-task {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .task-input {
+            flex: 1;
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 14px 16px;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .task-input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: white;
+        }
+
+        .task-input::placeholder {
+            color: var(--text-dim);
+        }
+
+        .btn-add {
+            background: var(--accent-primary);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 14px 24px;
+            font-size: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-add:hover {
+            background: var(--accent-secondary);
+            transform: scale(1.05);
+        }
+
+        .notes-area {
+            width: 100%;
+            min-height: 200px;
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 15px;
+            font-family: 'Manrope', sans-serif;
+            color: var(--text-primary);
+            resize: vertical;
+            transition: all 0.3s ease;
+        }
+
+        .notes-area:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            background: white;
+        }
+
+        .sidebar {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .ambient-sounds {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        .sound-btn {
+            background: var(--bg-primary);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 16px;
+            font-size: 24px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .sound-btn:hover {
+            border-color: var(--accent-primary);
+            background: white;
+            transform: translateY(-4px);
+        }
+
+        .sound-btn.active {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+            color: white;
+        }
+
+        .sound-label {
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .stats-grid {
+            display: grid;
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: var(--bg-primary);
+            border-radius: 16px;
+            padding: 20px;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            background: white;
+            transform: translateX(4px);
+        }
+
+        .stat-card-title {
+            font-size: 13px;
+            color: var(--text-dim);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .stat-card-value {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--accent-primary);
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--border);
+            border-radius: 4px;
+            overflow: hidden;
+            margin-top: 12px;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .quote-card {
+            background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-secondary) 100%);
+            color: white;
+            padding: 24px;
+            border-radius: 16px;
+            font-style: italic;
+            line-height: 1.6;
+        }
+
+        .quote-text {
+            font-size: 15px;
+            margin-bottom: 12px;
+        }
+
+        .quote-author {
+            font-size: 13px;
+            opacity: 0.8;
+            font-style: normal;
+            font-weight: 600;
+        }
+
+        .volume-slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: var(--border);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .volume-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.2s ease;
+        }
+
+        .volume-slider::-webkit-slider-thumb:hover {
+            background: var(--accent-secondary);
+            transform: scale(1.2);
+        }
+
+        .volume-slider::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--accent-primary);
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 2px 8px var(--shadow);
+            transition: all 0.2s ease;
+        }
+
+        .volume-slider::-moz-range-thumb:hover {
+            background: var(--accent-secondary);
+            transform: scale(1.2);
+        }
+
+        @media (max-width: 1024px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            .timer-display {
+                font-size: 72px;
+            }
+
+            .header-stats {
+                flex-direction: column;
+                gap: 12px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            body {
+                padding: 16px;
+            }
+
+            .card {
+                padding: 20px;
+            }
+
+            .timer-display {
+                font-size: 56px;
+            }
+
+            .ambient-sounds {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="main-section">
+            <div class="header">
+                <h1 class="app-title">Study Hub</h1>
+                <div class="header-stats">
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalSessions">0</div>
+                        <div class="stat-label">Sessions</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="totalMinutes">0</div>
+                        <div class="stat-label">Minutes</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value" id="tasksCompleted">0</div>
+                        <div class="stat-label">Tasks Done</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card pomodoro-section">
+                <div class="timer-label" id="timerLabel">FOCUS TIME</div>
+                <div class="timer-display" id="timerDisplay">25:00</div>
+                
+                <div class="timer-controls">
+                    <button class="btn" id="startBtn" onclick="toggleTimer()">Start</button>
+                    <button class="btn btn-secondary" onclick="resetTimer()">Reset</button>
+                </div>
+
+                <div class="mode-selector">
+                    <button class="mode-btn active" onclick="setMode('pomodoro')">Focus (25m)</button>
+                    <button class="mode-btn" onclick="setMode('short')">Short Break (5m)</button>
+                    <button class="mode-btn" onclick="setMode('long')">Long Break (15m)</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">
+                    <span class="section-icon">✓</span>
+                    Today's Tasks
+                </h2>
+                <div class="tasks-list" id="tasksList"></div>
+                <div class="add-task">
+                    <input 
+                        type="text" 
+                        class="task-input" 
+                        id="taskInput" 
+                        placeholder="Add a new task..."
+                        onkeypress="if(event.key === 'Enter') addTask()"
+                    >
+                    <button class="btn-add" onclick="addTask()">+</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">
+                    <span class="section-icon">📝</span>
+                    Quick Notes
+                </h2>
+                <textarea 
+                    class="notes-area" 
+                    id="notesArea" 
+                    placeholder="Write your notes here..."
+                    onchange="saveNotes()"
+                ></textarea>
+            </div>
+        </div>
+
+        <div class="sidebar">
+            <div class="card">
+                <h2 class="section-title">
+                    <span class="section-icon">🎵</span>
+                    Ambient Sounds
+                </h2>
+                <div class="ambient-sounds">
+                    <button class="sound-btn" onclick="toggleSound('rain')" id="soundRain">
+                        🌧️
+                        <span class="sound-label">Rain</span>
+                    </button>
+                    <button class="sound-btn" onclick="toggleSound('waves')" id="soundWaves">
+                        🌊
+                        <span class="sound-label">Waves</span>
+                    </button>
+                    <button class="sound-btn" onclick="toggleSound('forest')" id="soundForest">
+                        🌲
+                        <span class="sound-label">Forest</span>
+                    </button>
+                    <button class="sound-btn" onclick="toggleSound('cafe')" id="soundCafe">
+                        ☕
+                        <span class="sound-label">Café</span>
+                    </button>
+                </div>
+                <div style="margin-top: 20px;">
+                    <div style="display: flex; align-items: center; gap: 12px; color: var(--text-secondary); font-size: 13px; font-weight: 600; margin-bottom: 8px;">
+                        <span>🔊</span>
+                        <span>VOLUME</span>
+                    </div>
+                    <input 
+                        type="range" 
+                        min="0" 
+                        max="100" 
+                        value="50" 
+                        class="volume-slider"
+                        id="volumeSlider"
+                        oninput="setVolume(this.value / 100)"
+                    >
+                </div>
+            </div>
+
+            <div class="card">
+                <h2 class="section-title">
+                    <span class="section-icon">📊</span>
+                    Today's Progress
+                </h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-card-title">Focus Time</div>
+                        <div class="stat-card-value" id="focusTime">0h 0m</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="focusProgress" style="width: 0%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-card-title">Tasks Complete</div>
+                        <div class="stat-card-value" id="tasksProgress">0/0</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="tasksProgressBar" style="width: 0%"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card quote-card">
+                <div class="quote-text" id="quoteText">"The secret of getting ahead is getting started."</div>
+                <div class="quote-author" id="quoteAuthor">— Mark Twain</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Timer variables
+        let timerInterval = null;
+        let timeLeft = 25 * 60;
+        let currentMode = 'pomodoro';
+        let isRunning = false;
+        const modes = {
+            pomodoro: { time: 25 * 60, label: 'FOCUS TIME' },
+            short: { time: 5 * 60, label: 'SHORT BREAK' },
+            long: { time: 15 * 60, label: 'LONG BREAK' }
+        };
+
+        // Stats
+        let stats = {
+            sessions: 0,
+            minutes: 0,
+            tasksCompleted: 0,
+            focusMinutes: 0
+        };
+
+        // Tasks array
+        let tasks = [];
+
+        // Ambient sounds
+        let activeSounds = [];
+
+        // Quotes
+        const quotes = [
+            { text: "The secret of getting ahead is getting started.", author: "Mark Twain" },
+            { text: "Education is not preparation for life; education is life itself.", author: "John Dewey" },
+            { text: "The beautiful thing about learning is that no one can take it away from you.", author: "B.B. King" },
+            { text: "Live as if you were to die tomorrow. Learn as if you were to live forever.", author: "Mahatma Gandhi" },
+            { text: "The capacity to learn is a gift; the ability to learn is a skill; the willingness to learn is a choice.", author: "Brian Herbert" },
+            { text: "Success is the sum of small efforts repeated day in and day out.", author: "Robert Collier" },
+            { text: "Focus on being productive instead of busy.", author: "Tim Ferriss" }
+        ];
+
+        // Initialize
+        function init() {
+            loadData();
+            updateDisplay();
+            updateStats();
+            setRandomQuote();
+        }
+
+        // Timer functions
+        function toggleTimer() {
+            isRunning = !isRunning;
+            const btn = document.getElementById('startBtn');
+            
+            if (isRunning) {
+                btn.textContent = 'Pause';
+                startTimer();
+            } else {
+                btn.textContent = 'Resume';
+                pauseTimer();
+            }
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                updateDisplay();
+
+                if (timeLeft <= 0) {
+                    completeSession();
+                }
+            }, 1000);
+        }
+
+        function pauseTimer() {
+            clearInterval(timerInterval);
+        }
+
+        function resetTimer() {
+            pauseTimer();
+            isRunning = false;
+            document.getElementById('startBtn').textContent = 'Start';
+            timeLeft = modes[currentMode].time;
+            updateDisplay();
+        }
+
+        function completeSession() {
+            pauseTimer();
+            isRunning = false;
+            document.getElementById('startBtn').textContent = 'Start';
+            
+            if (currentMode === 'pomodoro') {
+                stats.sessions++;
+                stats.minutes += 25;
+                stats.focusMinutes += 25;
+            }
+            
+            playNotificationSound();
+            updateStats();
+            saveData();
+            
+            // Auto switch to break
+            if (currentMode === 'pomodoro') {
+                setMode('short');
+            } else {
+                setMode('pomodoro');
+            }
+        }
+
+        function setMode(mode) {
+            currentMode = mode;
+            timeLeft = modes[mode].time;
+            document.getElementById('timerLabel').textContent = modes[mode].label;
+            
+            // Update active button
+            document.querySelectorAll('.mode-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            resetTimer();
+        }
+
+        function updateDisplay() {
+            const minutes = Math.floor(timeLeft / 60);
+            const seconds = timeLeft % 60;
+            document.getElementById('timerDisplay').textContent = 
+                `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+        }
+
+        function playNotificationSound() {
+            // Play a notification sound
+            const notificationSound = new Audio('data:audio/wav;base64,UklGRnoGAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQoGAACBhYqFbF1fdJivrJBhNjVgodDbq2EcBj+a2/LDciUFLIHO8tiJNwgZaLvt559NEAxQp+PwtmMcBjiR1/LMeSwFJHfH8N2QQAoUXrTp66hVFApGn+DyvmwhBTGH0fPTgjMGHm7A7+OZUQ0NVKzn77BdGAg+ltryxnMlBSiAzvLZiTYIGWS57+aeTxALTqXk7bdqIQU2jdXzzIErBxttuunlm1QNDlWt5/CvYBgHPJPY8slzJgUpgM/y14k5CB1nu+3mnlAOC1Cn4e+yYR0FNIzU8s+BMQYacLvq5pdSD1Cs6+2wYhgHOpPX8sh0JwUqgND' +
+                'y1ok6CB5nvO7mnlEPC1Cp4/CvYh0ENYvU8tCBLQccb7vq5phSEFCr6O+yYxkGO5TX88h1KAUqgdDy14o6CB5nvO7mnlIOC1Gp4/CvYx0ENIrU8tGBLQYbb7vq5ZhSEE+s6O+yZBkHO5PX88l1KAUrgtDy1oo6CB5nvO7mnlIOClCp4/CwYx0EMovU8tGCLgYbb7zq5ZhTD1Cs6O+wZBoHO5PX88l1KQUrgtDy1os7CB9nvO3mnlIOClCp4vCwYx4ENIrU8tGCLgYbb7zq5JhUDk+s6O+wZRoHO5LW88p1KQUsgtDy1os8CB9nvO3mnlMPClCp4vGwYx4ENIrT8tGDLgYbb7zq5JhUDk+r6PCwZRsGOpLW88t1KgUsgtDy1os8CF9nvO3mnlMPClCo4vGwZB4ENIrT8tKDLwYbb7vq5JlVDU+r6PCwZBsGOpHW88p2KgUsg9Dy1os8CF9nu+3mnlMPCVCo4vGwZB8ENIrS8tKDLwYcb7vq45lVDU+r5/CxZBwGOpHV88p2KwUshNHy1ow9CF9nu+3mnVMPCVCo4fGxZB8ENIrS8tODMAYcbrfq45lWDU6r5/CxZB0FOpHV88t2KwUshNHy1ow9CGBnu+zlnVQPCVCn4fGxZSAENInS8tOEMAYdbbrq4plXDU2q5/CyZB0FOY/W88t3KwYshNHy1o0+CGBnvOzlnVQQCVCn4fGyZSAENInR8tOEMQYdbbrp4plXDk2q5vCyZR0FOY/W88t3KwYshNDy1o0+CGBnvOzlnVQQCFCn4PGyZiEENInR8tSEMQYebbrp4ZlXDk2p5vCyZR4FOY/V88x3LAYthNDy1o4/CGBnu+zlnVUQCFCm4PGyZyEEMovS8tSEMgYebbrp4ZpYDkyp5fCzZR4FOI/V88x3LAYthNDy145AH2Bnu+zlnFUQB1Cm4PGyZyEEMovR8tSFMgYfbrrp4JpYDkyp5PCzZR8FOI7V88x4LActhNDy1o5AH2Bnu+zlm1UQB1Cm3/GyaCIEMYrR8tWFMwYfbrnp4JpaD0yp5PCzZiAFOI7U88x4LActhM/y1o5BH2Bmu+zlm1UQB1Cm3/GyaCMEMYrR8tWFMwYgbrnp4JpaD0uo5PCzZiAFOI7U88x4LActhM/y1o5BH2Bmu+zlm1YQB1Cm3/GyaSMEMYrR8tWGMwYgbrnp4JpaD0uo5PCzZiAFOI7U8sx5LActhM/y1o5BIGBmu+zlmlYQB1Cl3/GyaiMEMYrR8tWGMwYgbrnp4JpbD0un5PCzZyEFN47U8sx5LQcthM/y1o5CIGBmu+zlmlcQB1Cl3vGyaiQEMYrQ8tWGNAYhbrnp4JpbD0un4/C0ZyEFN43T8sx5LQcthM/y145CIGBmu+zlmlcQBlCl3vGyayQEMYrQ8tWGNAYhbrnp4JpbD0un4/C0ZyIFN43T8sx5LQcthM/y145CIWBmu+zlmlcQBlCl3vGyayUEMYrQ8tWGNAYhbrnp4JpcD0qn4/C0ZyIFN43T8s15LggthM/y145DIWBlu+zlmlgQBlCl3vGyayUEMYnQ8tWGNQYhbrnp4JpcD0qn4/C0aCIFN43T8s16LggthM/y1o5DIWBlu+zlmlgPBlCl3fGyayYEMYnQ8tWHNQYhbrnp4JpcD0qn4/C0aCMFN43T8s16LggthM7y1o5DIWFlu+zlmlgPBlCl3fGyayYEMYnP8tWHNQYibrnp4JpcD0qn4/C0aSMFNo3T8s16LQcthM7y1o5EImFlu+zlmVgPBlCl3fGyayYEMYnP8taHNgYibrnp4JpdD0qn4/C0aSMFNo3T8s16LQcthM7y1o5EImFlu+zlmVgPBlCl3fGyayYEMYnP8taHNgYibrnp4JpdD0mn4/C0aSMFNo3T8s16LQcthM7y1o5EImFlu+zlmVgPBlCl3PDyaya'); // Bell notification
+            notificationSound.volume = 0.3;
+            notificationSound.play().catch(err => console.log('Notification sound failed:', err));
+            
+            // Browser notification
+            if ('Notification' in window && Notification.permission === 'granted') {
+                new Notification('Session Complete!', {
+                    body: 'Time to take a break or start a new session.',
+                    icon: '🎯'
+                });
+            }
+        }
+
+        // Task functions
+        function addTask() {
+            const input = document.getElementById('taskInput');
+            const text = input.value.trim();
+            
+            if (text) {
+                tasks.push({
+                    id: Date.now(),
+                    text: text,
+                    completed: false
+                });
+                
+                input.value = '';
+                renderTasks();
+                saveData();
+            }
+        }
+
+        function toggleTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task) {
+                task.completed = !task.completed;
+                if (task.completed) {
+                    stats.tasksCompleted++;
+                } else {
+                    stats.tasksCompleted--;
+                }
+                renderTasks();
+                updateStats();
+                saveData();
+            }
+        }
+
+        function deleteTask(id) {
+            const task = tasks.find(t => t.id === id);
+            if (task && task.completed) {
+                stats.tasksCompleted--;
+            }
+            tasks = tasks.filter(t => t.id !== id);
+            renderTasks();
+            updateStats();
+            saveData();
+        }
+
+        function renderTasks() {
+            const container = document.getElementById('tasksList');
+            container.innerHTML = '';
+            
+            tasks.forEach((task, index) => {
+                const taskEl = document.createElement('div');
+                taskEl.className = `task-item ${task.completed ? 'completed' : ''}`;
+                taskEl.style.animationDelay = `${index * 0.05}s`;
+                taskEl.innerHTML = `
+                    <div class="checkbox ${task.completed ? 'checked' : ''}" onclick="toggleTask(${task.id})"></div>
+                    <div class="task-text">${task.text}</div>
+                    <button class="task-delete" onclick="deleteTask(${task.id})">×</button>
+                `;
+                container.appendChild(taskEl);
+            });
+        }
+
+        // Notes functions
+        function saveNotes() {
+            const notes = document.getElementById('notesArea').value;
+            localStorage.setItem('studyNotes', notes);
+        }
+
+        function loadNotes() {
+            const notes = localStorage.getItem('studyNotes') || '';
+            document.getElementById('notesArea').value = notes;
+        }
+
+        // Audio context for generating ambient sounds
+        let audioContext = null;
+        const audioElements = {
+            rain: null,
+            waves: null,
+            forest: null,
+            cafe: null
+        };
+
+        // Initialize Web Audio API
+        function getAudioContext() {
+            if (!audioContext) {
+                audioContext = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            return audioContext;
+        }
+
+        // Generate ambient sounds using Web Audio API
+        function generateAmbientSound(type) {
+            const ctx = getAudioContext();
+            const gainNode = ctx.createGain();
+            gainNode.gain.value = 0.5;
+            gainNode.connect(ctx.destination);
+
+            let oscillators = [];
+            let noiseNode = null;
+
+            if (type === 'rain') {
+                // White noise for rain
+                const bufferSize = 4096;
+                noiseNode = ctx.createScriptProcessor(bufferSize, 1, 1);
+                noiseNode.onaudioprocess = (e) => {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = Math.random() * 2 - 1;
+                    }
+                };
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 2000;
+                
+                noiseNode.connect(filter);
+                filter.connect(gainNode);
+            } else if (type === 'waves') {
+                // Low frequency oscillations for waves
+                for (let i = 0; i < 3; i++) {
+                    const osc = ctx.createOscillator();
+                    osc.type = 'sine';
+                    osc.frequency.value = 0.5 + Math.random() * 0.5;
+                    
+                    const oscGain = ctx.createGain();
+                    oscGain.gain.value = 0.1;
+                    
+                    osc.connect(oscGain);
+                    oscGain.connect(gainNode);
+                    osc.start();
+                    oscillators.push(osc);
+                }
+                
+                // Add noise for wave texture
+                const bufferSize = 4096;
+                noiseNode = ctx.createScriptProcessor(bufferSize, 1, 1);
+                noiseNode.onaudioprocess = (e) => {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        output[i] = (Math.random() * 2 - 1) * 0.3;
+                    }
+                };
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 800;
+                
+                noiseNode.connect(filter);
+                filter.connect(gainNode);
+            } else if (type === 'forest') {
+                // Random chirps and ambient noise
+                const bufferSize = 4096;
+                noiseNode = ctx.createScriptProcessor(bufferSize, 1, 1);
+                let chirpTimer = 0;
+                noiseNode.onaudioprocess = (e) => {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        chirpTimer++;
+                        if (chirpTimer % 8000 < 100) {
+                            output[i] = Math.sin(chirpTimer * 0.01) * 0.3;
+                        } else {
+                            output[i] = (Math.random() * 2 - 1) * 0.05;
+                        }
+                    }
+                };
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'bandpass';
+                filter.frequency.value = 2000;
+                filter.Q.value = 1;
+                
+                noiseNode.connect(filter);
+                filter.connect(gainNode);
+            } else if (type === 'cafe') {
+                // Brown noise for cafe ambience
+                const bufferSize = 4096;
+                let lastOut = 0;
+                noiseNode = ctx.createScriptProcessor(bufferSize, 1, 1);
+                noiseNode.onaudioprocess = (e) => {
+                    const output = e.outputBuffer.getChannelData(0);
+                    for (let i = 0; i < bufferSize; i++) {
+                        const white = Math.random() * 2 - 1;
+                        output[i] = (lastOut + (0.02 * white)) / 1.02;
+                        lastOut = output[i];
+                        output[i] *= 3.5;
+                    }
+                };
+                
+                const filter = ctx.createBiquadFilter();
+                filter.type = 'lowpass';
+                filter.frequency.value = 1000;
+                
+                noiseNode.connect(filter);
+                filter.connect(gainNode);
+            }
+
+            return {
+                gainNode,
+                oscillators,
+                noiseNode,
+                stop: function() {
+                    oscillators.forEach(osc => osc.stop());
+                    if (noiseNode) {
+                        noiseNode.disconnect();
+                    }
+                    gainNode.disconnect();
+                }
+            };
+        }
+
+        // Initialize audio elements
+        function initAudio() {
+            // Audio elements are now generated on-demand
+            console.log('Audio system initialized');
+        }
+
+        // Ambient sounds with Web Audio API
+        function toggleSound(sound) {
+            const btn = document.getElementById(`sound${sound.charAt(0).toUpperCase() + sound.slice(1)}`);
+            
+            if (activeSounds.includes(sound)) {
+                // Stop sound
+                activeSounds = activeSounds.filter(s => s !== sound);
+                btn.classList.remove('active');
+                
+                if (audioElements[sound]) {
+                    audioElements[sound].stop();
+                    audioElements[sound] = null;
+                }
+            } else {
+                // Play sound
+                try {
+                    const audioObj = generateAmbientSound(sound);
+                    audioElements[sound] = audioObj;
+                    activeSounds.push(sound);
+                    btn.classList.add('active');
+                } catch (err) {
+                    console.log('Audio generation failed:', err);
+                    // Remove from active if generation failed
+                    activeSounds = activeSounds.filter(s => s !== sound);
+                    btn.classList.remove('active');
+                }
+            }
+        }
+
+        // Add volume control
+        function setVolume(volume) {
+            Object.values(audioElements).forEach(audioObj => {
+                if (audioObj && audioObj.gainNode) {
+                    audioObj.gainNode.gain.value = volume;
+                }
+            });
+        }
+
+        // Stats functions
+        function updateStats() {
+            document.getElementById('totalSessions').textContent = stats.sessions;
+            document.getElementById('totalMinutes').textContent = stats.minutes;
+            document.getElementById('tasksCompleted').textContent = stats.tasksCompleted;
+            
+            const hours = Math.floor(stats.focusMinutes / 60);
+            const mins = stats.focusMinutes % 60;
+            document.getElementById('focusTime').textContent = `${hours}h ${mins}m`;
+            
+            const focusGoal = 120; // 2 hours goal
+            const focusPercent = Math.min((stats.focusMinutes / focusGoal) * 100, 100);
+            document.getElementById('focusProgress').style.width = `${focusPercent}%`;
+            
+            const totalTasks = tasks.length;
+            const completedTasks = tasks.filter(t => t.completed).length;
+            document.getElementById('tasksProgress').textContent = `${completedTasks}/${totalTasks}`;
+            
+            const tasksPercent = totalTasks > 0 ? (completedTasks / totalTasks) * 100 : 0;
+            document.getElementById('tasksProgressBar').style.width = `${tasksPercent}%`;
+        }
+
+        // Quote functions
+        function setRandomQuote() {
+            const quote = quotes[Math.floor(Math.random() * quotes.length)];
+            document.getElementById('quoteText').textContent = `"${quote.text}"`;
+            document.getElementById('quoteAuthor').textContent = `— ${quote.author}`;
+        }
+
+        // Data persistence
+        function saveData() {
+            localStorage.setItem('studyStats', JSON.stringify(stats));
+            localStorage.setItem('studyTasks', JSON.stringify(tasks));
+        }
+
+        function loadData() {
+            const savedStats = localStorage.getItem('studyStats');
+            const savedTasks = localStorage.getItem('studyTasks');
+            
+            if (savedStats) {
+                stats = JSON.parse(savedStats);
+            }
+            
+            if (savedTasks) {
+                tasks = JSON.parse(savedTasks);
+                renderTasks();
+            }
+            
+            loadNotes();
+        }
+
+        // Request notification permission
+        if ('Notification' in window && Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+
+        // Initialize on load
+        window.addEventListener('load', () => {
+            init();
+            initAudio();
+        });
+
+        // Save data before leaving
+        window.addEventListener('beforeunload', saveData);
+    </script>
+</body>
+</html>
